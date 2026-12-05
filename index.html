@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LiveContainer 安装与报错解决教程</title>
     
-    <!-- 顶部标签页图标 (Favicon)，使用你提供的 gh-proxy 加速链接 -->
     <link rel="icon" type="image/png" href="https://gh-proxy.com/https://github.com/LiveContainer/LiveContainer/raw/main/screenshots/livecontainer_icon.png">
 
-    <!-- 引入 Font Awesome 图标库 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         /* 沿用博客的变量与主题色调 */
@@ -303,7 +301,7 @@
     <div class="app-container">
         <!-- 顶部横条 -->
         <div class="glass-bar">
-            <div class="logo-title">LiveContainer 教程</div>
+            <div class="logo-title">LiveContainer 安装教程和解决登录Apple ID登录报错</div>
         </div>
 
         <!-- 第一行：安装教程 -->
@@ -343,9 +341,11 @@
             <div class="additional-text-box">
 iloader安装LiveContainer常见问题解决办法
 
-登录失败：打开iloader在Apple ID框里填入账号密码（账号：“+86”+手机号或邮箱，密码：Apple ID登录密码），点Login，如果第一次登录弹出一个输入验证码的框就输入苹果设备上出示的6为验证码点提交（第一次登录可能会有），登录不成功多试几次，实在登录不了就把Anisette服务器切换为https://new.ani.sidestore.io，如果iDevice框里的你的设备名字后面没有Selected就点一下设备名字
+iloader登录失败：打开iloader在Apple ID框里填入账号密码（账号：“+86”+手机号或邮箱，密码：Apple ID登录密码），点Login，如果第一次登录弹出一个输入验证码的框就输入苹果设备上出示的6为验证码点提交（第一次登录可能会有），登录不成功多试几次，实在登录不了就把Anisette服务器切换为https://new.ani.sidestore.io，如果iDevice框里的你的设备名字后面没有Selected就点一下设备名字
 
-安装太慢或失败：找到import IPA按键点一下选择LiveContainer+SideStore.ipa，点打开，安装成功后点Manage Pairing File，找到name为LiveContainer最右边的蓝色Place按键等完成，完成后关掉窗口拔掉USB。如果非要按照视频里点LiveContainer + SideStore (Stable)安装就打开Watt Toolkit给GitHub加速再点LiveContainer + SideStore (Stable)，然后就可以省去“找到name为LiveContainer最右边的蓝色Place按键等完成”这一步了
+安装太慢或失败：找到import IPA按键点一下选择LiveContainer+SideStore.ipa，点打开，安装成功后点Manage Pairing File，找到name为LiveContainer最右边的蓝色Place按键等完成，完成后关掉窗口拔掉USB。如果非要按照视频里点LiveContainer + SideStore (每夜构建版)安装就打开Watt Toolkit给GitHub加速再点LiveContainer + SideStore (每夜构建版)，然后就可以省去“找到name为LiveContainer最右边的蓝色Place按键等完成”这一步了
+
+SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pairingFile.plist，在SideStore导入这个文件
             </div>
         </div>
 
@@ -366,7 +366,7 @@ iloader安装LiveContainer常见问题解决办法
             <h3 style="margin-bottom: 20px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
                 <i class="fab fa-github"></i> 评论区
             </h3>
-            <!-- 引入你的 giscus 配置 -->
+            <!-- 引入 giscus 配置 -->
             <div class="giscus"></div>
         </div>
     </div>
