@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LiveContainer 安装与报错解决教程</title>
     
+    <!-- 顶部标签页图标 -->
     <link rel="icon" type="image/png" href="https://gh-proxy.com/https://github.com/LiveContainer/LiveContainer/raw/main/screenshots/livecontainer_icon.png">
 
+    <!-- 引入 Font Awesome 图标库 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* 沿用博客的变量与主题色调 */
+        /* 沿用的博客主题变量 */
         :root {
             --bg: #f5f7fa;
             --surface: rgba(255, 255, 255, 0.6);
@@ -82,6 +84,9 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 16px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
         }
 
         .logo-title {
@@ -93,6 +98,26 @@
             background-clip: text;
             color: transparent;
             text-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+        }
+
+        .back-home-btn {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--surface);
+            border-radius: 40px;
+            border: 1px solid var(--border-light);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .back-home-btn:hover {
+            background: var(--border-light);
+            transform: translateY(-2px);
         }
 
         /* 教程卡片 */
@@ -153,7 +178,7 @@
             line-height: 1.8;
         }
 
-        /* 按钮组布局 */
+        /* 下载按钮组布局 */
         .btn-group {
             display: flex;
             gap: 16px;
@@ -163,7 +188,7 @@
         }
 
         .btn {
-            padding: 14px 28px;
+            padding: 14px 32px;
             border-radius: 40px;
             border: none;
             font-weight: 600;
@@ -173,7 +198,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             text-decoration: none;
             flex: 1 1 45%; 
             max-width: 300px; 
@@ -191,6 +216,7 @@
 
         .btn-primary:hover {
             background: #5a52e0;
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
@@ -201,6 +227,7 @@
 
         .btn-secondary:hover {
             background: var(--border-light);
+            transform: translateY(-2px);
         }
 
         /* 模态框 */
@@ -274,16 +301,6 @@
             font-family: monospace;
         }
 
-        @media (max-width: 768px) {
-            .btn-group {
-                flex-direction: column;
-            }
-            .btn {
-                width: 100%;
-                max-width: none;
-            }
-        }
-
         /* 评论区容器 */
         .comments-section {
             width: 100%;
@@ -294,15 +311,41 @@
             padding: 24px;
             margin-top: 10px;
         }
+
+        @media (max-width: 768px) {
+            .glass-bar {
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 30px;
+                padding: 16px;
+            }
+            .logo-title {
+                text-align: center;
+                font-size: 1.5rem;
+            }
+            .back-home-btn {
+                justify-content: center;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                max-width: none;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="app-container">
         <!-- 顶部横条 -->
-        <div class="glass-bar">
-            <div class="logo-title">LiveContainer 安装教程和解决登录Apple ID登录报错</div>
-        </div>
+        <header class="glass-bar">
+            <div class="logo-title">LiveContainer 教程</div>
+            <a href="https://gle-res.github.io" class="back-home-btn">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+        </header>
 
         <!-- 第一行：安装教程 -->
         <div class="tutorial-card">
