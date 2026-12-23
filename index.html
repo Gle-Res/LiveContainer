@@ -188,20 +188,21 @@
         }
 
         .btn {
-            padding: 14px 32px;
+            padding: 14px 24px;
             border-radius: 40px;
             border: none;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             transition: transform 0.2s, background 0.2s;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             text-decoration: none;
-            flex: 1 1 45%; 
-            max-width: 300px; 
+            flex: 1 1 30%;
+            max-width: 280px;
+            white-space: nowrap;
         }
 
         .btn:active {
@@ -395,12 +396,15 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
         <!-- 第四行：下载按钮 -->
         <div class="tutorial-card" style="padding: 20px 28px;">
             <div class="btn-group">
+                <button class="btn btn-primary" id="liveContainerBtn">
+                    <i class="fab fa-github"></i> LiveContainer+SideStore下载
+                </button>
+                <button class="btn btn-secondary" id="ultimateBtn">
+                    <i class="fab fa-github"></i> LiveContainer+SideStore+StikDebug下载
+                </button>
                 <a href="https://github.com/nab138/iloader/releases" target="_blank" class="btn btn-secondary">
                     <i class="fab fa-github"></i> iloader下载
                 </a>
-                <button class="btn btn-primary" id="liveContainerBtn">
-                    <i class="fab fa-github"></i> LiveContainer下载
-                </button>
             </div>
         </div>
 
@@ -414,7 +418,7 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
         </div>
     </div>
 
-    <!-- 提示下载 IPA 的模态框 -->
+    <!-- 提示下载 IPA 的模态框（LiveContainer+SideStore） -->
     <div class="modal-overlay" id="ipaModal">
         <div class="modal-content">
             <div class="modal-icon">
@@ -427,6 +431,23 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
             <div style="display: flex; gap: 12px; justify-content: center; margin-top: 10px;">
                 <button class="btn btn-secondary" id="modalCancelBtn" style="flex: 1; min-width: auto;">取消</button>
                 <button class="btn btn-primary" id="modalConfirmBtn" style="flex: 1; min-width: auto;">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示下载 Ultimate 的模态框 -->
+    <div class="modal-overlay" id="ultimateModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="modal-title">下载提示</div>
+            <div class="modal-message">
+                Ultimate版为纯净版，Ultimate-ThemeMod为插件版
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 10px;">
+                <button class="btn btn-secondary" id="ultimateCancelBtn" style="flex: 1; min-width: auto;">取消</button>
+                <button class="btn btn-primary" id="ultimateConfirmBtn" style="flex: 1; min-width: auto;">确定</button>
             </div>
         </div>
     </div>
@@ -447,7 +468,7 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
         }
         initTheme();
 
-        // 模态框逻辑
+        // 模态框逻辑：LiveContainer+SideStore
         const liveContainerBtn = document.getElementById('liveContainerBtn');
         const ipaModal = document.getElementById('ipaModal');
         const modalCancelBtn = document.getElementById('modalCancelBtn');
@@ -469,6 +490,31 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
         ipaModal.addEventListener('click', function(e) {
             if (e.target === this) {
                 ipaModal.classList.remove('active');
+            }
+        });
+
+        // 模态框逻辑：LiveContainer+SideStore+StikDebug (Ultimate)
+        const ultimateBtn = document.getElementById('ultimateBtn');
+        const ultimateModal = document.getElementById('ultimateModal');
+        const ultimateCancelBtn = document.getElementById('ultimateCancelBtn');
+        const ultimateConfirmBtn = document.getElementById('ultimateConfirmBtn');
+
+        ultimateBtn.addEventListener('click', function() {
+            ultimateModal.classList.add('active');
+        });
+
+        ultimateCancelBtn.addEventListener('click', function() {
+            ultimateModal.classList.remove('active');
+        });
+
+        ultimateConfirmBtn.addEventListener('click', function() {
+            ultimateModal.classList.remove('active');
+            window.open('https://github.com/123huaiyy/LiveContainer-Ultimate/releases', '_blank');
+        });
+
+        ultimateModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                ultimateModal.classList.remove('active');
             }
         });
 
