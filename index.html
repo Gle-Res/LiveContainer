@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LiveContainer 安装与报错解决教程</title>
+    <title>LiveContainer 安装教程</title>
     
     <!-- 顶部标签页图标 -->
     <link rel="icon" type="image/png" href="https://gh-proxy.com/https://github.com/LiveContainer/LiveContainer/raw/main/screenshots/livecontainer_icon.png">
@@ -231,6 +231,21 @@
             transform: translateY(-2px);
         }
 
+        /* 三个下载按钮的分组标题 */
+        .download-group-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .download-group-title i {
+            color: var(--accent);
+            margin-right: 6px;
+        }
+
         /* 模态框 */
         .modal-overlay {
             position: fixed;
@@ -342,7 +357,7 @@
     <div class="app-container">
         <!-- 顶部横条 -->
         <header class="glass-bar">
-            <div class="logo-title">LiveContainer 安装与报错解决教程</div>
+            <div class="logo-title">LiveContainer 安装教程</div>
             <a href="https://gle-res.github.io" class="back-home-btn">
                 <i class="fas fa-arrow-left"></i> 返回首页
             </a>
@@ -393,9 +408,13 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
             </div>
         </div>
 
-        <!-- 第四行：下载按钮 -->
+        <!-- 第四行：LiveContainer安装所需文件（标题同附加教程样式） + 三个下载按键 -->
         <div class="tutorial-card" style="padding: 20px 28px;">
-            <div class="btn-group">
+            <div class="section-header">
+                <i class="fas fa-folder-open"></i>
+                <span>LiveContainer安装所需文件</span>
+            </div>
+            <div class="btn-group" style="margin-top: 0;">
                 <button class="btn btn-primary" id="liveContainerBtn">
                     <i class="fab fa-github"></i> LiveContainer+SideStore下载
                 </button>
@@ -408,7 +427,31 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
             </div>
         </div>
 
-        <!-- 第五行 giscus 评论区 -->
+        <!-- 第五行（新增位置）：LiveContainer模块导入教程及文件，在三个按键下方、评论区上方 -->
+        <div class="tutorial-card">
+            <div class="section-header">
+                <i class="fas fa-puzzle-piece"></i>
+                <span>LiveContainer 模块导入教程及文件</span>
+            </div>
+            <div class="video-wrapper">
+                <video controls preload="metadata">
+                    <source src="https://gle-res.github.io/LiveContainer/Video/Video.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+            </div>
+            <!-- 视频下方：模块下载按键 -->
+            <div style="display: flex; justify-content: center; margin-top: 8px;">
+                <a href="https://pan.baidu.com/s/1ywWNCwuComRbKWo3Jlf7QQ?pwd=hibe"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary"
+                   style="flex: 0 1 auto; min-width: 240px; max-width: 340px;">
+                    <i class="fas fa-cloud-download-alt"></i> LiveContainer模块下载（提取码：hibe）
+                </a>
+            </div>
+        </div>
+
+        <!-- 第六行 giscus 评论区 -->
         <div class="comments-section">
             <h3 style="margin-bottom: 20px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
                 <i class="fab fa-github"></i> 评论区
@@ -484,7 +527,7 @@ SideStore识别不了配对文件：用idevice_pair生成配对文件命名为pa
 
         modalConfirmBtn.addEventListener('click', function() {
             ipaModal.classList.remove('active');
-            window.open('https://github.com/LiveContainer/LiveContainer/releases', '_blank');
+            window.open('https://github.com/LiveContainer/LiveContainer/releases/tag/nightly', '_blank');
         });
 
         ipaModal.addEventListener('click', function(e) {
